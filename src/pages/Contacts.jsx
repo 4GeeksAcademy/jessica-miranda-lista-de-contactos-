@@ -11,9 +11,7 @@ export default function Contacts() {
   const [contactToDelete, setContactToDelete] = useState(null);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    fetchContacts(dispatch);
-  }, []);
+  useEffect(() => { fetchContacts(dispatch); }, []);
 
   const handleConfirmDelete = async () => {
     await deleteContact(dispatch, contactToDelete.id);
@@ -21,18 +19,14 @@ export default function Contacts() {
   };
 
   return (
-    <div className="page contacts-page">
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">📒 Mis Contactos</h1>
-          <p className="page-subtitle">{contacts.length} contacto{contacts.length !== 1 ? "s" : ""}</p>
-        </div>
-        <button className="btn-primary" onClick={() => navigate("/add")}>
-          + Nuevo Contacto
+    <div className="contacts-page">
+      <div className="contacts-toolbar">
+        <button className="btn-add" onClick={() => navigate("/add")}>
+          Add new contact
         </button>
       </div>
 
-      {error && <div className="alert alert-error">{error}</div>}
+      {error && <div className="alert">{error}</div>}
 
       {loading && (
         <div className="loading-state">
@@ -43,11 +37,9 @@ export default function Contacts() {
 
       {!loading && contacts.length === 0 && (
         <div className="empty-state">
-          <div className="empty-icon">👥</div>
-          <h2>No hay contactos aún</h2>
-          <p>¡Agrega tu primer contacto para comenzar!</p>
-          <button className="btn-primary" onClick={() => navigate("/add")}>
-            + Agregar Contacto
+          <p>No hay contactos aún.</p>
+          <button className="btn-add" onClick={() => navigate("/add")}>
+            Add new contact
           </button>
         </div>
       )}
