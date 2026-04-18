@@ -9,6 +9,8 @@ import { Layout } from "./pages/Layout";
 import { Home } from "./pages/Home";
 import { Single } from "./pages/Single";
 import { Demo } from "./pages/Demo";
+import Contacts from "./pages/Contacts"; 
+import AddContact from "./pages/AddContact";
 
 export const router = createBrowserRouter(
     createRoutesFromElements(
@@ -25,6 +27,9 @@ export const router = createBrowserRouter(
         <Route path= "/" element={<Home />} />
         <Route path="/single/:theId" element={ <Single />} />  {/* Dynamic route for single items */}
         <Route path="/demo" element={<Demo />} />
+        <Route path="/contacts" element={<Contacts />} /> 
+        <Route path="/add" element={<AddContact />} /> 
+        <Route path="/edit/:id" element={<AddContact />} />  
       </Route>
     )
 );
